@@ -54,7 +54,7 @@ export function SiteFooter() {
           <nav className="df-links" aria-label="Footer quick links">
             <h2>Quick Links</h2>
             <div className="df-link-columns">
-              <ul><li><Link to="/about">About</Link></li><li><Link to="/" hash="programs">Programs</Link></li><li><Link to="/" hash="community-mosaic">Community</Link></li><li><Link to="/products">Products</Link></li></ul>
+              <ul><li><Link to="/about">About</Link></li><li><Link to="/" hash="programs">Programs</Link></li><li><Link to="/" hash="community-mosaic">Community</Link></li><li><Link to="/products">Products</Link></li><li><Link to="/resources">Resources</Link></li></ul>
               <ul><li><Link to="/programs/gwy-fellowship">For Builders</Link></li><li><Link to="/partners/csr">For Partners</Link></li><li><Link to="/pricing">Sponsor</Link></li><li><a href={`mailto:${email}`}>Contact</a></li></ul>
             </div>
           </nav>

@@ -18,6 +18,7 @@ import { Route as HiringRouteImport } from './routes/hiring'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as RecordingsRouteImport } from './routes/recordings'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SpeakersRouteImport } from './routes/speakers'
 import { Route as PartnersCorporateRouteImport } from './routes/partners.corporate'
 import { Route as PartnersCsrRouteImport } from './routes/partners.csr'
@@ -78,6 +79,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const RecordingsRoute = RecordingsRouteImport.update({
   id: '/recordings',
   path: '/recordings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpeakersRoute = SpeakersRouteImport.update({
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/recordings': typeof RecordingsRoute
+  '/resources': typeof ResourcesRoute
   '/speakers': typeof SpeakersRoute
   '/partners/corporate': typeof PartnersCorporateRoute
   '/partners/csr': typeof PartnersCsrRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/recordings': typeof RecordingsRoute
+  '/resources': typeof ResourcesRoute
   '/speakers': typeof SpeakersRoute
   '/partners/corporate': typeof PartnersCorporateRoute
   '/partners/csr': typeof PartnersCsrRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/recordings': typeof RecordingsRoute
+  '/resources': typeof ResourcesRoute
   '/speakers': typeof SpeakersRoute
   '/partners/corporate': typeof PartnersCorporateRoute
   '/partners/csr': typeof PartnersCsrRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/products'
     | '/recordings'
+    | '/resources'
     | '/speakers'
     | '/partners/corporate'
     | '/partners/csr'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/products'
     | '/recordings'
+    | '/resources'
     | '/speakers'
     | '/partners/corporate'
     | '/partners/csr'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/products'
     | '/recordings'
+    | '/resources'
     | '/speakers'
     | '/partners/corporate'
     | '/partners/csr'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ProductsRoute: typeof ProductsRoute
   RecordingsRoute: typeof RecordingsRoute
+  ResourcesRoute: typeof ResourcesRoute
   SpeakersRoute: typeof SpeakersRoute
   PartnersCorporateRoute: typeof PartnersCorporateRoute
   PartnersCsrRoute: typeof PartnersCsrRoute
@@ -418,6 +431,13 @@ declare module '@tanstack/react-router' {
       path: '/recordings'
       fullPath: '/recordings'
       preLoaderRoute: typeof RecordingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/speakers': {
@@ -545,6 +565,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ProductsRoute: ProductsRoute,
   RecordingsRoute: RecordingsRoute,
+  ResourcesRoute: ResourcesRoute,
   SpeakersRoute: SpeakersRoute,
   PartnersCorporateRoute: PartnersCorporateRoute,
   PartnersCsrRoute: PartnersCsrRoute,

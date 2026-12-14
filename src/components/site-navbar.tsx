@@ -39,6 +39,7 @@ export function SiteNavbar() {
             </DropdownMenuContent>
           </DropdownMenu>
           <Link to="/events" activeProps={{ className: "is-current" }}>Events</Link>
+          <Link to="/resources" activeProps={{ className: "is-current" }}>Resources</Link>
           <Link to="/products" activeProps={{ className: "is-current" }}>Products</Link>
           <Link to="/pricing" activeProps={{ className: "is-current" }}>Sponsor</Link>
           <Link to="/hiring" activeProps={{ className: "is-current" }}>Career</Link>
@@ -63,6 +64,7 @@ export function SiteNavbar() {
                 {partners.map(p => <DropdownMenuItem key={p.to} asChild><Link to={p.to}>{p.label}</Link></DropdownMenuItem>)}
               </div>}
               <DropdownMenuItem asChild><Link to="/events">Events</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link to="/resources">Resources</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/products">Products</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/pricing">Sponsor</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/hiring">Career</Link></DropdownMenuItem>
